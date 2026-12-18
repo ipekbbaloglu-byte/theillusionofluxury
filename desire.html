@@ -1,0 +1,673 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Desire | The Illusion of Luxury</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .chapter-hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 85vh;
+            background: #F4F0E7;
+        }
+
+        .chapter-hero-image {
+            position: relative;
+            min-height: 650px;
+            overflow: hidden;
+        }
+
+        .chapter-hero-image img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .chapter-hero-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px 12%;
+        }
+
+        .chapter-hero-content h1 {
+            font-size: clamp(55px, 6vw, 100px);
+            font-weight: normal;
+            margin-bottom: 30px;
+        }
+
+        .chapter-hero-content .section-quote {
+            font-size: 26px;
+            line-height: 1.5;
+        }
+
+        .chapter-introduction {
+            max-width: 1000px;
+            margin: auto;
+            padding: 100px 40px;
+            text-align: center;
+        }
+
+        .chapter-introduction h2 {
+            font-size: clamp(35px, 4vw, 60px);
+            font-weight: normal;
+            margin-bottom: 30px;
+        }
+
+        .chapter-introduction p {
+            font-size: 19px;
+            line-height: 1.9;
+        }
+
+        .research-section {
+            max-width: 1250px;
+            margin: auto;
+            padding: 80px 6%;
+            border-top: 1px solid #B4A48B;
+        }
+
+        .research-section h2 {
+            font-size: clamp(30px, 4vw, 50px);
+            font-weight: normal;
+            margin-bottom: 25px;
+        }
+
+        .research-section p {
+            font-size: 18px;
+            line-height: 1.9;
+            margin-bottom: 20px;
+            color: #514B45;
+        }
+
+        .research-section .chapter {
+            font-size: 11px;
+            color: #651F30;
+        }
+
+        .citation {
+            color: #651F30;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            transition: color 0.3s;
+        }
+
+        .citation:hover {
+            color: #B4A48B;
+        }
+
+        .visual-analysis {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #EAE4D9;
+        }
+
+        .analysis-image {
+            min-height: 650px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .analysis-image img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .analysis-content {
+            padding: 70px 10%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .analysis-content h2 {
+            font-size: 45px;
+            font-weight: normal;
+            margin-bottom: 25px;
+        }
+
+        .analysis-item {
+            border-bottom: 1px solid #B4A48B;
+            padding: 20px 0;
+        }
+
+        .analysis-item summary {
+            cursor: pointer;
+            color: #651F30;
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .analysis-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .analysis-item summary::after {
+            content: "+";
+            font-size: 18px;
+        }
+
+        .analysis-item[open] summary::after {
+            content: "−";
+        }
+
+        .analysis-item p {
+            font-size: 17px;
+            line-height: 1.8;
+            margin-top: 20px;
+            color: #514B45;
+        }
+
+        .artistic-statement {
+            background: #651F30;
+            color: #F4F0E7;
+            text-align: center;
+            padding: 100px 30px;
+        }
+
+        .artistic-statement h2 {
+            font-size: clamp(35px, 5vw, 70px);
+            font-weight: normal;
+            line-height: 1.3;
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .reflection-section {
+            background: #171717;
+            color: #F4F0E7;
+            text-align: center;
+            padding: 100px 30px;
+        }
+
+        .reflection-section h2 {
+            font-size: clamp(35px, 5vw, 65px);
+            font-weight: normal;
+            line-height: 1.3;
+            margin-bottom: 25px;
+        }
+
+        .reflection-options {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .reflection-button {
+            background: transparent;
+            color: #F4F0E7;
+            border: 1px solid #B4A48B;
+            padding: 18px 30px;
+            font-family: Georgia, serif;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .reflection-button:hover,
+        .reflection-button.active {
+            background: #F4F0E7;
+            color: #171717;
+        }
+
+        #desire-response {
+            max-width: 750px;
+            min-height: 90px;
+            margin: 35px auto 0;
+            font-size: 19px;
+            line-height: 1.8;
+            font-style: italic;
+            color: #D8CBB7;
+        }
+
+        .chapter-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            padding: 40px 8%;
+            border-top: 1px solid #B4A48B;
+            background: #F4F0E7;
+        }
+
+        .chapter-navigation a {
+            color: #651F30;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .chapter-navigation a:hover {
+            text-decoration: underline;
+        }
+
+        nav a.current {
+            color: #B4A48B;
+        }
+
+        @media (max-width: 768px) {
+            .chapter-hero,
+            .visual-analysis {
+                grid-template-columns: 1fr;
+            }
+
+            .chapter-hero-image,
+            .analysis-image {
+                min-height: 450px;
+            }
+
+            .chapter-hero-content,
+            .analysis-content {
+                padding: 60px 30px;
+            }
+
+            .chapter-introduction,
+            .research-section {
+                padding: 65px 25px;
+            }
+
+            .artistic-statement,
+            .reflection-section {
+                padding: 70px 25px;
+            }
+
+            .chapter-navigation {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                THE ILLUSION OF LUXURY
+            </a>
+
+            <ul>
+                <li>
+                    <a href="desire.html"
+                       class="current"
+                       aria-current="page">Desire</a>
+                </li>
+
+                <li><a href="status.html">Status</a></li>
+
+                <li><a href="exclusion.html">Exclusion</a></li>
+
+                <li><a href="reality.html">Reality</a></li>
+
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <main>
+
+        <!-- CHAPTER HERO -->
+
+        <section class="chapter-hero">
+
+            <div class="chapter-hero-image">
+
+                <img src="images/desire.jpeg"
+                     alt="Woman wearing a champagne-colored gown
+                     and jewelry in an ornate interior">
+
+            </div>
+
+            <div class="chapter-hero-content">
+
+                <p class="chapter">
+                    CHAPTER 01 — THE DESIRE
+                </p>
+
+                <h1>The Art<br>of Wanting</h1>
+
+                <p class="section-quote">
+                    Desire is not always discovered.
+                    Sometimes, it is designed.
+                </p>
+
+                <p class="description">
+                    An exploration of how the luxury image turns the object into a promise of beauty, of recognition and of an imagined life.
+                </p>
+
+                <a href="#behind-the-illusion" class="button">
+                    Discover the Meaning
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- INTRODUCTION -->
+
+        <section class="chapter-introduction"
+                 id="behind-the-illusion">
+
+            <p class="subtitle">
+                BEHIND THE ILLUSION
+            </p>
+
+            <h2>Desire Beyond the Object</h2>
+
+            <p>
+                Luxury advertising is about much more than just clothes, jewelry and accessories. It's about creating whole worlds in which the product becomes synonymous with sophistication, success and social status. In those worlds consumption can be seen as more than just the act of owning a thing, it can be the act of becoming someone else.
+            </p>
+
+        </section>
+
+
+        <!-- ACADEMIC RESEARCH -->
+
+        <section class="research-section">
+
+            <p class="chapter">
+                01 — THE PSYCHOLOGY OF LUXURY
+            </p>
+
+            <h2>Why Do We Want More?</h2>
+
+            <p>
+                Luxury consumption cannot be fully accounted for by product quality or practicality alone.
+
+                <a href="about.html#ref-dubois"
+                   class="citation">Dubois et al. (2021)</a>
+
+                look at luxury consumption through the lens of the psychological processes of social status and personal identity. Their work provides a useful framework for understanding how luxury goods can take on meanings that go well beyond their physical attributes.
+            </p>
+
+            <p>
+                Fashion advertising can make an object desirable by linking it to an aspirational lifestyle. The product becomes part of a wider promise about how the consumer might see themselves and how they might wish to be seen by others.
+            </p>
+
+        </section>
+
+
+        <!-- INTERACTIVE VISUAL ANALYSIS -->
+
+        <section class="visual-analysis">
+
+            <div class="analysis-image">
+
+                <img src="images/desire.jpeg"
+                     alt="Champagne satin gown, elaborate jewelry,
+                     marble surfaces and decorative furniture">
+
+            </div>
+
+            <div class="analysis-content">
+
+                <p class="chapter">
+                    02 — READING THE IMAGE
+                </p>
+
+                <h2>Nothing Is<br>Simply Decorative.</h2>
+
+                <p class="description">
+                    Explore how individual visual elements
+                    contribute to the construction of desire
+                    within this exhibition.
+                </p>
+
+
+                <details class="analysis-item">
+
+                    <summary>Color and Material</summary>
+
+                    <p>
+                        The champagne satin and the reflective jewelry all point to an element of elegance and materialism. They're very much the look of something which is bright, shiny and associated with fashion, fashionability and an aspirational life.
+                    </p>
+
+                </details>
+
+
+                <details class="analysis-item">
+
+                    <summary>Space and Environment</summary>
+
+                    <p>
+                        The ornate furniture, the marble surfaces and the dramatic curtains all place the figure in an environment which is very much one of wealth. The setting is part of the image's promise and the desire it evokes is extended well beyond the clothing.
+                    </p>
+
+                </details>
+
+
+                <details class="analysis-item">
+
+                    <summary>Pose and Identity</summary>
+
+                    <p>
+                        The posture and direct stare can be read as confidence and control. The show is designed to make you think about whether you want the garment or the person who is wearing it.
+                    </p>
+
+                </details>
+
+
+                <details class="analysis-item">
+
+                    <summary>The Invisible Promise</summary>
+
+                    <p>
+                        Together they form an imagined relationship between appearance, privilege and personal fulfillment.
+                        This is a critical interpretation of
+                        the image rather than a claim about
+                        its creator's intentions.
+                    </p>
+
+                </details>
+
+            </div>
+
+        </section>
+
+
+        <!-- IDENTITY AND CONSUMPTION -->
+
+        <section class="research-section">
+
+            <p class="chapter">
+                03 — THE IMAGINED SELF
+            </p>
+
+            <h2>Buying a Version of Yourself</h2>
+
+            <p>
+                The concept of the extended self, developed by
+
+                <a href="about.html#ref-belk"
+                   class="citation">Belk (1988)</a>,
+
+                is that possessions can become part of the way in which we come to understand and express ourselves. In the case of luxury fashion this would suggest that the significance of the product may be in both the self expression and the imagined social recognition that it provides.
+            </p>
+
+            
+
+        </section>
+
+
+        <!-- ARTISTIC STATEMENT -->
+
+        <section class="artistic-statement">
+
+            <p class="subtitle">
+                THE INVISIBLE PRODUCT
+            </p>
+
+            <h2>
+                Sometimes, what we desire is not the object,
+                but the person we imagine becoming.
+            </h2>
+
+        </section>
+
+
+        <!-- INTERACTIVE REFLECTION -->
+
+        <section class="reflection-section">
+
+            <p class="subtitle">
+                A MOMENT OF REFLECTION
+            </p>
+
+            <h2>
+                What are you<br>
+                actually attracted to?
+            </h2>
+
+            <p>
+                Look beyond the image and consider
+                what makes it desirable to you.
+            </p>
+
+            <div class="reflection-options">
+
+                <button class="reflection-button"
+                        data-choice="product"
+                        aria-pressed="false">
+                    The Product
+                </button>
+
+                <button class="reflection-button"
+                        data-choice="lifestyle"
+                        aria-pressed="false">
+                    The Lifestyle
+                </button>
+
+                <button class="reflection-button"
+                        data-choice="identity"
+                        aria-pressed="false">
+                    The Identity
+                </button>
+
+                <button class="reflection-button"
+                        data-choice="unsure"
+                        aria-pressed="false">
+                    I'm Not Sure
+                </button>
+
+            </div>
+
+            <p id="desire-response" aria-live="polite"></p>
+
+        </section>
+
+
+        <!-- CHAPTER NAVIGATION -->
+
+        <section class="chapter-navigation">
+
+            <a href="index.html">
+                ← Return to Exhibition
+            </a>
+
+            <a href="status.html">
+                Next Chapter: The Status →
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p class="footer-title">
+            THE ILLUSION OF LUXURY
+        </p>
+
+        <p>
+            An independent digital art exhibition
+            by Ipek Baloglu.
+        </p>
+
+        <a href="about.html">
+            About the Exhibition
+        </a>
+
+    </footer>
+
+
+    <!-- INTERACTIVE JAVASCRIPT -->
+
+    <script>
+
+        const reflectionButtons =
+            document.querySelectorAll(".reflection-button");
+
+        const desireResponse =
+            document.getElementById("desire-response");
+
+        const reflectionMessages = {
+
+            product:
+                "Perhaps craftsmanship, design and personal taste " +
+                "are central to your desire. Would the object " +
+                "remain equally meaningful in an ordinary setting?",
+
+            lifestyle:
+                "The image is more than a piece of clothing really. " +
+                "It's an image of an elite lifestyle.  " +
+                "What is it about that lifestyle that we find desirable?",
+
+            identity:
+                "Perhaps the image represents qualities you value, " +
+                "such as confidence, elegance or recognition. " +
+                "Can those qualities exist independently of consumption?",
+
+            unsure:
+                "Desire is rarely simple. Personal taste, cultural " +
+                "representations and social expectations can overlap. " +
+                "Questioning these influences is part of the experience."
+
+        };
+
+        reflectionButtons.forEach(function(button) {
+
+            button.addEventListener("click", function() {
+
+                reflectionButtons.forEach(function(item) {
+
+                    item.classList.remove("active");
+
+                    item.setAttribute("aria-pressed", "false");
+
+                });
+
+                button.classList.add("active");
+
+                button.setAttribute("aria-pressed", "true");
+
+                desireResponse.textContent =
+                    reflectionMessages[button.dataset.choice];
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

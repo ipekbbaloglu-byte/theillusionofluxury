@@ -1,0 +1,988 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Exclusion | The Illusion of Luxury</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .chapter-hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 85vh;
+            background: #F4F0E7;
+        }
+
+        .chapter-hero-image {
+            position: relative;
+            min-height: 650px;
+            overflow: hidden;
+        }
+
+        .chapter-hero-image img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .chapter-hero-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px 12%;
+        }
+
+        .chapter-hero-content h1 {
+            font-size: clamp(50px, 6vw, 95px);
+            font-weight: normal;
+            line-height: 1.1;
+            margin-bottom: 30px;
+        }
+
+        .chapter-hero-content .section-quote {
+            font-size: 26px;
+            line-height: 1.5;
+        }
+
+        .chapter-introduction {
+            max-width: 1000px;
+            margin: auto;
+            padding: 100px 40px;
+            text-align: center;
+        }
+
+        .chapter-introduction h2 {
+            font-size: clamp(35px, 4vw, 60px);
+            font-weight: normal;
+            margin-bottom: 30px;
+        }
+
+        .chapter-introduction p {
+            font-size: 19px;
+            line-height: 1.9;
+        }
+
+        .research-section {
+            max-width: 1250px;
+            margin: auto;
+            padding: 80px 6%;
+            border-top: 1px solid #B4A48B;
+        }
+
+        .research-section h2 {
+            font-size: clamp(30px, 4vw, 50px);
+            font-weight: normal;
+            margin-bottom: 25px;
+        }
+
+        .research-section p {
+            font-size: 18px;
+            line-height: 1.9;
+            margin-bottom: 20px;
+            color: #514B45;
+        }
+
+        .research-section .chapter {
+            font-size: 11px;
+            color: #651F30;
+        }
+
+        .citation {
+            color: #651F30;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            transition: color 0.3s;
+        }
+
+        .citation:hover {
+            color: #B4A48B;
+        }
+
+        .visual-analysis {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #EAE4D9;
+        }
+
+        .analysis-image {
+            min-height: 650px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .analysis-image img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .analysis-content {
+            padding: 70px 10%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .analysis-content h2 {
+            font-size: clamp(35px, 4vw, 45px);
+            font-weight: normal;
+            margin-bottom: 25px;
+        }
+
+        .analysis-item {
+            border-bottom: 1px solid #B4A48B;
+            padding: 20px 0;
+        }
+
+        .analysis-item summary {
+            cursor: pointer;
+            color: #651F30;
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .analysis-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .analysis-item summary::after {
+            content: "+";
+            font-size: 18px;
+        }
+
+        .analysis-item[open] summary::after {
+            content: "−";
+        }
+
+        .analysis-item p {
+            font-size: 17px;
+            line-height: 1.8;
+            margin-top: 20px;
+            color: #514B45;
+        }
+
+        .installation-section {
+            background: #171717;
+            color: #F4F0E7;
+            text-align: center;
+            padding: 90px 30px;
+        }
+
+        .installation-section h2 {
+            font-size: clamp(35px, 5vw, 65px);
+            font-weight: normal;
+            margin-bottom: 25px;
+        }
+
+        .installation-intro {
+            max-width: 700px;
+            margin: auto;
+            font-size: 17px;
+            line-height: 1.8;
+            color: #D8CBB7;
+        }
+
+        .invitation {
+            max-width: 750px;
+            margin: 45px auto 30px;
+            padding: 65px 30px;
+            border: 1px solid #B4A48B;
+            background: #F4F0E7;
+            color: #171717;
+            transition: background 0.5s, color 0.5s;
+        }
+
+        .invitation-label {
+            font-size: 11px;
+            letter-spacing: 4px;
+            margin-bottom: 30px;
+            color: #651F30;
+        }
+
+        .invitation h3 {
+            font-size: clamp(32px, 5vw, 65px);
+            font-weight: normal;
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+
+        .invitation-description {
+            font-size: 17px;
+            font-style: italic;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .invitation-line {
+            width: 80px;
+            height: 1px;
+            background: #B4A48B;
+            margin: 25px auto;
+        }
+
+        .invitation-condition {
+            font-size: 11px;
+            letter-spacing: 3px;
+            line-height: 1.8;
+        }
+
+        .invitation.revealed {
+            background: #651F30;
+            color: #F4F0E7;
+        }
+
+        .invitation.revealed .invitation-label {
+            color: #D8CBB7;
+        }
+
+        .reveal-button {
+            padding: 18px 35px;
+            background: transparent;
+            border: 1px solid #B4A48B;
+            color: #F4F0E7;
+            font-family: Georgia, serif;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .reveal-button:hover {
+            background: #F4F0E7;
+            color: #171717;
+        }
+
+        .installation-caption {
+            max-width: 650px;
+            margin: 25px auto 0;
+            font-size: 14px;
+            font-style: italic;
+            line-height: 1.8;
+            color: #D8CBB7;
+        }
+
+        .artistic-statement {
+            background: #651F30;
+            color: #F4F0E7;
+            text-align: center;
+            padding: 100px 30px;
+        }
+
+        .artistic-statement h2 {
+            font-size: clamp(35px, 5vw, 70px);
+            font-weight: normal;
+            line-height: 1.3;
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .reflection-section {
+            background: #F4F0E7;
+            color: #171717;
+            text-align: center;
+            padding: 100px 30px;
+        }
+
+        .reflection-section h2 {
+            font-size: clamp(35px, 5vw, 65px);
+            font-weight: normal;
+            line-height: 1.3;
+            margin-bottom: 25px;
+        }
+
+        .reflection-section > p {
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .reflection-options {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .reflection-button {
+            background: transparent;
+            color: #651F30;
+            border: 1px solid #651F30;
+            padding: 18px 30px;
+            font-family: Georgia, serif;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .reflection-button:hover,
+        .reflection-button.active {
+            background: #651F30;
+            color: #F4F0E7;
+        }
+
+        #exclusion-response {
+            max-width: 750px;
+            min-height: 90px;
+            margin: 35px auto 0;
+            font-size: 19px;
+            line-height: 1.8;
+            font-style: italic;
+            color: #514B45;
+        }
+
+        .chapter-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding: 40px 8%;
+            border-top: 1px solid #B4A48B;
+            background: #F4F0E7;
+        }
+
+        .chapter-navigation a {
+            color: #651F30;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .chapter-navigation a:hover {
+            text-decoration: underline;
+        }
+
+        nav a.current {
+            color: #B4A48B;
+        }
+
+        @media (max-width: 768px) {
+            .chapter-hero,
+            .visual-analysis {
+                grid-template-columns: 1fr;
+            }
+
+            .chapter-hero-image,
+            .analysis-image {
+                min-height: 450px;
+            }
+
+            .chapter-hero-content,
+            .analysis-content {
+                padding: 60px 30px;
+            }
+
+            .chapter-introduction,
+            .research-section {
+                padding: 65px 25px;
+            }
+
+            .installation-section,
+            .artistic-statement,
+            .reflection-section {
+                padding: 70px 25px;
+            }
+
+            .invitation {
+                padding: 45px 20px;
+            }
+
+            .chapter-navigation {
+                padding: 30px 20px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .invitation,
+            .reflection-button,
+            .reveal-button {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header>
+        <nav>
+
+            <a href="index.html" class="logo">
+                THE ILLUSION OF LUXURY
+            </a>
+
+            <ul>
+                <li><a href="desire.html">Desire</a></li>
+
+                <li><a href="status.html">Status</a></li>
+
+                <li>
+                    <a href="exclusion.html"
+                       class="current"
+                       aria-current="page">Exclusion</a>
+                </li>
+
+                <li><a href="reality.html">Reality</a></li>
+
+                <li><a href="about.html">About</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+
+    <main>
+
+        <!-- CHAPTER HERO -->
+
+        <section class="chapter-hero">
+
+            <div class="chapter-hero-image">
+
+                <img src="images/exclusion.jpeg"
+                     alt="Luxury fashion boutique and window display">
+
+            </div>
+
+            <div class="chapter-hero-content">
+
+                <p class="chapter">
+                    CHAPTER 03 — THE EXCLUSION
+                </p>
+
+                <h1>The Price<br>of Belonging</h1>
+
+                <p class="section-quote">
+                    Exclusivity creates belonging for some
+                    and distance for others.
+                </p>
+
+                <p class="description">
+                    An exploration of the invisible boundaries
+                    between desire, privilege and access
+                    within luxury culture.
+                </p>
+
+                <a href="#behind-the-illusion" class="button">
+                    Discover the Meaning
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- INTRODUCTION -->
+
+        <section class="chapter-introduction"
+                 id="behind-the-illusion">
+
+            <p class="subtitle">
+                BEHIND THE ILLUSION
+            </p>
+
+            <h2>Visible to Everyone.<br>Accessible to Few.</h2>
+
+            <p>
+                Luxury imagery invites audiences to imagine
+                a world of beauty, privilege and sophistication.
+                Yet the ability to participate in that world
+                is unevenly distributed. While advertising
+                makes luxury widely visible, economic resources
+                and social expectations can determine who feels
+                able to access it. This tension between visibility
+                and accessibility forms the central concern
+                of this chapter.
+            </p>
+
+        </section>
+
+
+        <!-- ACADEMIC RESEARCH -->
+
+        <section class="research-section">
+
+            <p class="chapter">
+                01 — THE ARCHITECTURE OF EXCLUSION
+            </p>
+
+            <h2>Who Is Made to Feel Welcome?</h2>
+
+            <p>
+                Through ethnographic research in luxury retail
+                environments,
+
+                <a href="about.html#ref-dion"
+                   class="citation">Dion and Borraz (2017)</a>
+
+                look at how the brand influences the consumer's sense of their own social position. The research suggests that the retail environment itself and the interaction with the sales staff can be used to communicate what kind of person is 'in' and what kind of person is 'out'.
+            </p>
+
+            <p>
+                Exclusion is therefore not just about the price of the product. It can also be about expectations as to appearance, behavior and indeed familiarity with the culture of luxury. The act of shopping can become an act of negotiating your social class.
+            </p>
+
+        </section>
+
+
+        <!-- INTERACTIVE VISUAL ANALYSIS -->
+
+        <section class="visual-analysis">
+
+            <div class="analysis-image">
+
+                <img src="images/exclusion.jpeg"
+                     alt="A luxury storefront separating
+                     displayed objects from public space">
+
+            </div>
+
+            <div class="analysis-content">
+
+                <p class="chapter">
+                    02 — READING THE IMAGE
+                </p>
+
+                <h2>Beyond<br>the Glass.</h2>
+
+                <p class="description">
+                    The storefront becomes a visual metaphor
+                    for the boundaries between aspiration
+                    and participation.
+                </p>
+
+
+                <details class="analysis-item">
+
+                    <summary>The Window as a Boundary</summary>
+
+                    <p>
+                        A shop window makes the product visible, physically separating it from the viewer. In this exhibition the glass is the very embodiment of the gap between being invited to desire something and being able to own it.
+                    </p>
+
+                </details>
+
+
+                <details class="analysis-item">
+
+                    <summary>The Space of Privilege</summary>
+
+                    <p>
+                        The carefully arranged retail environment
+                        presents luxury as an experience rather
+                        than simply a collection of products.
+                        The boutique can be interpreted as
+                        a symbolic space in which economic
+                        privilege becomes visually recognizable.
+                    </p>
+
+                </details>
+
+
+                <details class="analysis-item">
+
+                    <summary>The Invisible Rules</summary>
+
+                    <p>
+                        Social expectations may influence
+                        whether individuals feel comfortable
+                        entering luxury environments.
+                        Familiarity with particular styles,
+                        behaviors and forms of communication
+                        can shape perceptions of belonging.
+                    </p>
+
+                </details>
+
+
+                <details class="analysis-item">
+
+                    <summary>Looking Without Belonging</summary>
+
+                    <p>
+                        The image is a prompt to think about the difference between seeing luxury and actually engaging with it. Being visible doesn't guarantee access, recognition or inclusion
+                    </p>
+
+                </details>
+
+            </div>
+
+        </section>
+
+
+        <!-- SOCIAL CLASS AND CULTURAL CAPITAL -->
+
+        <section class="research-section">
+
+            <p class="chapter">
+                03 — TASTE, CLASS AND PRIVILEGE
+            </p>
+
+            <h2>When Taste Becomes a Boundary</h2>
+
+            <p>
+                In his study of taste and social class,
+
+                <a href="about.html#ref-bourdieu"
+                   class="citation">Bourdieu (1979/1984, pp. 1–7)</a>
+
+                argues that aesthetic preferences are shaped
+                by social conditions rather than existing
+                independently of them. Cultural knowledge,
+                education and social experience can influence
+                what individuals recognize as desirable or
+                sophisticated.
+            </p>
+
+            <p>
+                Applied to luxury fashion, this perspective
+                reveals how ideas of elegance and good taste
+                may become markers of social distinction.
+                When particular styles are treated as signs
+                of being superior, differences in consumption
+                can become symbolic social boundaries.
+            </p>
+
+            <p>
+                The problem is not the existence of expensive
+                or carefully crafted objects. It is the
+                possibility that economic privilege becomes
+                confused with personal worth and social legitimacy.
+            </p>
+
+        </section>
+
+
+        <!-- INTERACTIVE DIGITAL ART INSTALLATION -->
+
+        <section class="installation-section">
+
+            <p class="subtitle">
+                04 — AN INTERACTIVE ARTISTIC INTERVENTION
+            </p>
+
+            <h2>The Price of Belonging</h2>
+
+            <p class="installation-intro">
+                An imagined invitation to the world of luxury.
+                Read its message, then reveal the social
+                conditions hidden beneath its elegant surface.
+            </p>
+
+
+            <div class="invitation"
+                 id="invitation"
+                 aria-live="polite">
+
+                <p class="invitation-label"
+                   id="invitation-label">
+
+                    A PRIVATE INVITATION
+
+                </p>
+
+                <h3 id="invitation-title">
+
+                    You Are<br>Invited.
+
+                </h3>
+
+                <p class="invitation-description"
+                   id="invitation-description">
+
+                    Enter a world of distinction,
+                    elegance and exceptional taste.
+
+                </p>
+
+                <div class="invitation-line"></div>
+
+                <p class="invitation-condition"
+                   id="invitation-condition">
+
+                    AN EXPERIENCE RESERVED FOR THE FEW
+
+                </p>
+
+            </div>
+
+
+            <button class="reveal-button"
+                    id="invitation-button"
+                    aria-pressed="false">
+
+                Reveal the Conditions
+
+            </button>
+
+
+            <p class="installation-caption">
+
+                A fictional invitation created as a critical
+                typographic intervention. It reinterprets
+                the visual language of exclusivity to question
+                the relationship between consumption and belonging.
+
+            </p>
+
+        </section>
+
+
+        <!-- ARTISTIC STATEMENT -->
+
+        <section class="artistic-statement">
+
+            <p class="subtitle">
+                THE CONTRADICTION OF EXCLUSIVITY
+            </p>
+
+            <h2>
+                A world that invites everyone to dream,
+                but only some to enter.
+            </h2>
+
+        </section>
+
+
+        <!-- INTERACTIVE REFLECTION -->
+
+        <section class="reflection-section">
+
+            <p class="subtitle">
+                A MOMENT OF REFLECTION
+            </p>
+
+            <h2>
+                Would luxury still feel luxurious
+                if everyone could access it?
+            </h2>
+
+            <p>
+                Consider whether exclusivity is essential
+                to luxury or whether its value can exist
+                independently of social boundaries.
+            </p>
+
+
+            <div class="reflection-options">
+
+                <button class="reflection-button"
+                        data-choice="yes"
+                        aria-pressed="false">
+
+                    Yes
+
+                </button>
+
+                <button class="reflection-button"
+                        data-choice="no"
+                        aria-pressed="false">
+
+                    No
+
+                </button>
+
+                <button class="reflection-button"
+                        data-choice="unsure"
+                        aria-pressed="false">
+
+                    I'm Not Sure
+
+                </button>
+
+            </div>
+
+
+            <p id="exclusion-response" aria-live="polite"></p>
+
+        </section>
+
+
+        <!-- CHAPTER NAVIGATION -->
+
+        <section class="chapter-navigation">
+
+            <a href="status.html">
+                ← Previous Chapter: The Status
+            </a>
+
+            <a href="index.html">
+                Return to Exhibition
+            </a>
+
+            <a href="reality.html">
+                Next Chapter: The Reality →
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p class="footer-title">
+            THE ILLUSION OF LUXURY
+        </p>
+
+        <p>
+            An independent digital art exhibition
+            by Ipek Baloglu.
+        </p>
+
+        <a href="about.html">
+            About the Exhibition
+        </a>
+
+    </footer>
+
+
+    <!-- INTERACTIVE JAVASCRIPT -->
+
+    <script>
+
+        const invitation =
+            document.getElementById("invitation");
+
+        const invitationButton =
+            document.getElementById("invitation-button");
+
+        const invitationLabel =
+            document.getElementById("invitation-label");
+
+        const invitationTitle =
+            document.getElementById("invitation-title");
+
+        const invitationDescription =
+            document.getElementById("invitation-description");
+
+        const invitationCondition =
+            document.getElementById("invitation-condition");
+
+        let revealed = false;
+
+
+        invitationButton.addEventListener("click", function() {
+
+            revealed = !revealed;
+
+            invitation.classList.toggle("revealed", revealed);
+
+            invitationButton.setAttribute(
+                "aria-pressed",
+                String(revealed)
+            );
+
+
+            if (revealed) {
+
+                invitationLabel.textContent =
+                    "THE CONDITIONS OF BELONGING";
+
+                invitationTitle.innerHTML =
+                    "Access Is<br>Conditional.";
+
+                invitationDescription.textContent =
+                    "Purchasing power. Cultural knowledge. " +
+                    "Social recognition. Who is expected to belong?";
+
+                invitationCondition.textContent =
+                    "WHEN PRIVILEGE BECOMES A REQUIREMENT";
+
+                invitationButton.textContent =
+                    "Return to the Invitation";
+
+            } else {
+
+                invitationLabel.textContent =
+                    "A PRIVATE INVITATION";
+
+                invitationTitle.innerHTML =
+                    "You Are<br>Invited.";
+
+                invitationDescription.textContent =
+                    "Enter a world of distinction, " +
+                    "elegance and exceptional taste.";
+
+                invitationCondition.textContent =
+                    "AN EXPERIENCE RESERVED FOR THE FEW";
+
+                invitationButton.textContent =
+                    "Reveal the Conditions";
+
+            }
+
+        });
+
+
+        const reflectionButtons =
+            document.querySelectorAll(".reflection-button");
+
+        const exclusionResponse =
+            document.getElementById("exclusion-response");
+
+
+        const reflectionMessages = {
+
+            yes:
+                "Perhaps luxury can be understood through " +
+                "craftsmanship, beauty and personal enjoyment " +
+                "rather than restricted access. Value does not " +
+                "necessarily require exclusion.",
+
+            no:
+                "Perhaps rarity and social distinction contribute " +
+                "to what makes luxury desirable. Consider the " +
+                "difference between appreciating rarity and " +
+                "measuring human worth through access to it.",
+
+            unsure:
+                "Luxury contains a tension between craftsmanship, " +
+                "desire and exclusivity. Questioning that tension " +
+                "allows us to reconsider the social meanings " +
+                "attached to consumption."
+
+        };
+
+
+        reflectionButtons.forEach(function(button) {
+
+            button.addEventListener("click", function() {
+
+                reflectionButtons.forEach(function(item) {
+
+                    item.classList.remove("active");
+
+                    item.setAttribute("aria-pressed", "false");
+
+                });
+
+                button.classList.add("active");
+
+                button.setAttribute("aria-pressed", "true");
+
+                exclusionResponse.textContent =
+                    reflectionMessages[button.dataset.choice];
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

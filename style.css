@@ -1,0 +1,1116 @@
+
+/* =========================================
+   THE ILLUSION OF LUXURY
+   GLOBAL STYLESHEET
+========================================= */
+
+
+/* COLOR PALETTE */
+
+:root {
+
+    --cream: #F4F0E7;
+    --black: #171717;
+    --burgundy: #651F30;
+    --champagne: #B4A48B;
+    --text: #514B45;
+    --light-beige: #EAE4D9;
+
+}
+
+
+/* GLOBAL RESET */
+
+* {
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+html {
+
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+
+}
+
+body {
+
+    background: var(--cream);
+    color: var(--black);
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    overflow-x: hidden;
+
+}
+
+img {
+
+    display: block;
+    width: 100%;
+
+}
+
+a {
+
+    color: inherit;
+    text-decoration: none;
+
+}
+
+button {
+
+    font-family: inherit;
+
+}
+
+::selection {
+
+    background: var(--burgundy);
+    color: var(--cream);
+
+}
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+header {
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+}
+
+nav {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+    min-height: 70px;
+    padding: 20px 5%;
+
+    background: var(--black);
+    color: var(--cream);
+
+}
+
+.logo {
+
+    font-size: 13px;
+    letter-spacing: 2px;
+
+}
+
+nav ul {
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+
+    list-style: none;
+
+}
+
+nav ul a {
+
+    font-size: 14px;
+    transition: color 0.3s;
+
+}
+
+nav ul a:hover,
+nav ul a.current {
+
+    color: var(--champagne);
+
+}
+
+
+/* =========================================
+   SHARED TYPOGRAPHY
+========================================= */
+
+.subtitle {
+
+    font-size: 10px;
+    letter-spacing: 3.5px;
+    line-height: 1.8;
+
+    margin-bottom: 25px;
+
+}
+
+.chapter {
+
+    font-size: 10px;
+    letter-spacing: 3px;
+
+    color: var(--burgundy);
+
+    margin-bottom: 20px;
+
+}
+
+.section-quote {
+
+    font-size: clamp(20px, 1.8vw, 25px);
+    font-style: italic;
+    line-height: 1.5;
+
+    margin-bottom: 25px;
+
+}
+
+.description {
+
+    max-width: 580px;
+
+    font-size: 16px;
+    line-height: 1.85;
+
+    color: var(--text);
+
+    margin-bottom: 28px;
+
+}
+
+.citation {
+
+    color: var(--burgundy);
+
+    text-decoration: underline;
+    text-underline-offset: 4px;
+
+    transition: color 0.3s;
+
+}
+
+.citation:hover {
+
+    color: var(--text);
+
+}
+
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    min-height: calc(100vh - 70px);
+
+    align-items: stretch;
+
+}
+
+.hero-content {
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 60px 8%;
+
+}
+
+.hero h1 {
+
+    font-size: clamp(42px, 5.5vw, 90px);
+    font-weight: normal;
+    line-height: 1.08;
+
+    margin-bottom: 25px;
+
+}
+
+.tagline {
+
+    font-size: clamp(17px, 1.5vw, 22px);
+    font-style: italic;
+    line-height: 1.6;
+
+    margin-bottom: 32px;
+
+}
+
+.hero-image {
+
+    position: relative;
+
+    min-height: 580px;
+
+    overflow: hidden;
+
+    background: var(--champagne);
+
+}
+
+.hero-image img {
+
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.button {
+
+    display: inline-block;
+
+    background: var(--burgundy);
+    color: white;
+
+    padding: 17px 30px;
+
+    font-size: 11px;
+    letter-spacing: 2px;
+    line-height: 1.6;
+
+    text-transform: uppercase;
+    text-align: center;
+
+    transition: background 0.3s;
+
+}
+
+.button:hover {
+
+    background: var(--black);
+
+}
+
+
+/* =========================================
+   INTRODUCTORY STATEMENT
+========================================= */
+
+.intro-statement {
+
+    padding: 85px 25px;
+
+    text-align: center;
+
+}
+
+.intro-statement h2 {
+
+    font-size: clamp(30px, 3.5vw, 52px);
+    font-weight: normal;
+    line-height: 1.2;
+
+    margin-bottom: 18px;
+
+}
+
+.intro-statement > p:last-child {
+
+    font-size: 20px;
+    font-style: italic;
+
+    color: var(--text);
+
+}
+
+
+/* =========================================
+   EDITORIAL CHAPTER SECTIONS
+========================================= */
+
+.editorial-section {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    min-height: 580px;
+
+    border-top: 1px solid var(--champagne);
+
+}
+
+.editorial-image {
+
+    position: relative;
+
+    min-height: 580px;
+
+    overflow: hidden;
+
+    background: var(--champagne);
+
+}
+
+.editorial-image img {
+
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition: transform 0.8s;
+
+}
+
+.editorial-image:hover img {
+
+    transform: scale(1.025);
+
+}
+
+.editorial-content {
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: flex-start;
+
+    padding: 65px 11%;
+
+    min-width: 0;
+
+}
+
+.editorial-content h2 {
+
+    font-size: clamp(35px, 4.2vw, 62px);
+    font-weight: normal;
+    line-height: 1.15;
+
+    margin-bottom: 22px;
+
+}
+
+
+/* ALTERNATING EDITORIAL LAYOUT */
+
+.reverse .editorial-image {
+
+    order: 2;
+
+}
+
+.reverse .editorial-content {
+
+    order: 1;
+
+}
+
+
+/* INDIVIDUAL IMAGE ADJUSTMENTS */
+
+#desire .editorial-image img {
+
+    object-position: center 35%;
+
+}
+
+#status .editorial-image {
+
+    background: #80A9A7;
+
+}
+
+#status .editorial-image img {
+
+    object-fit: contain;
+    object-position: center;
+
+    padding: 25px;
+
+}
+
+#exclusion .editorial-image img {
+
+    object-position: center;
+
+}
+
+#reality .editorial-image img {
+
+    object-position: center;
+
+}
+
+
+/* =========================================
+   BEHIND THE ILLUSION LINKS
+========================================= */
+
+.chapter-link {
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+
+    width: 100%;
+    max-width: 580px;
+
+    padding: 18px 0;
+
+    border-top: 1px solid var(--champagne);
+    border-bottom: 1px solid var(--champagne);
+
+    color: var(--burgundy);
+
+    font-size: 12px;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+
+    transition:
+        color 0.3s,
+        padding 0.3s,
+        background 0.3s;
+
+}
+
+.chapter-link:hover {
+
+    background: var(--light-beige);
+
+    padding-left: 12px;
+    padding-right: 12px;
+
+}
+
+.link-symbol {
+
+    font-size: 22px;
+    line-height: 1;
+
+    transition: transform 0.3s;
+
+}
+
+.chapter-link:hover .link-symbol {
+
+    transform: rotate(90deg);
+
+}
+
+
+/* =========================================
+   SHARED EXPANDABLE CONTENT
+========================================= */
+
+.reveal {
+
+    width: 100%;
+    max-width: 580px;
+
+    border-top: 1px solid var(--champagne);
+    border-bottom: 1px solid var(--champagne);
+
+    padding: 17px 0;
+
+}
+
+.reveal summary {
+
+    cursor: pointer;
+
+    font-size: 12px;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+
+    color: var(--burgundy);
+
+    list-style: none;
+
+}
+
+.reveal summary::-webkit-details-marker {
+
+    display: none;
+
+}
+
+.reveal summary::after {
+
+    content: "+";
+
+    float: right;
+
+    font-size: 18px;
+    line-height: 1;
+
+}
+
+.reveal[open] summary::after {
+
+    content: "−";
+
+}
+
+.reveal p {
+
+    margin-top: 20px;
+
+    font-size: 15px;
+    line-height: 1.8;
+
+    color: var(--text);
+
+}
+
+
+/* =========================================
+   SHARED INTERACTIVE SECTION
+========================================= */
+
+.interactive-section {
+
+    background: var(--black);
+    color: var(--cream);
+
+    text-align: center;
+
+    padding: 90px 25px 70px;
+
+}
+
+.interactive-section h2 {
+
+    font-size: clamp(30px, 4vw, 58px);
+    font-weight: normal;
+    line-height: 1.2;
+
+    margin-bottom: 25px;
+
+}
+
+.interactive-section > p {
+
+    font-size: 16px;
+    line-height: 1.8;
+
+}
+
+.choice-buttons {
+
+    display: flex;
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    margin-top: 30px;
+
+}
+
+.choice {
+
+    min-width: 105px;
+
+    padding: 14px 28px;
+
+    background: transparent;
+
+    border: 1px solid var(--champagne);
+
+    color: var(--cream);
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+}
+
+.choice:hover,
+.choice.active {
+
+    background: var(--cream);
+    color: var(--black);
+
+}
+
+#response {
+
+    max-width: 600px;
+
+    margin: 25px auto 0;
+
+    font-size: 18px;
+    line-height: 1.8;
+    font-style: italic;
+
+    color: #D8CBB7;
+
+}
+
+#response:empty {
+
+    margin: 0;
+    display: none;
+
+}
+
+
+/* =========================================
+   FINAL STATEMENT
+========================================= */
+
+.final-statement {
+
+    background: var(--burgundy);
+    color: var(--cream);
+
+    padding: 100px 25px;
+
+    text-align: center;
+
+}
+
+.final-statement h2 {
+
+    font-size: clamp(35px, 4.8vw, 70px);
+    font-weight: normal;
+    line-height: 1.2;
+
+    margin-bottom: 25px;
+
+}
+
+.final-statement > p:last-child {
+
+    font-size: 19px;
+    font-style: italic;
+    line-height: 1.6;
+
+}
+
+
+/* =========================================
+   ABOUT PREVIEW
+========================================= */
+
+.about-section {
+
+    max-width: 850px;
+
+    margin: auto;
+
+    padding: 90px 30px;
+
+    text-align: center;
+
+}
+
+.about-section h2 {
+
+    font-size: clamp(30px, 3.5vw, 46px);
+    font-weight: normal;
+
+    margin-bottom: 25px;
+
+}
+
+.about-section p:not(.chapter) {
+
+    font-size: 17px;
+    line-height: 1.9;
+
+    margin-bottom: 20px;
+
+}
+
+.about-section .button {
+
+    margin-top: 15px;
+
+}
+
+.artist {
+
+    font-style: italic;
+
+    color: var(--burgundy);
+
+    margin-top: 30px;
+
+}
+
+
+/* =========================================
+   SHARED REFERENCES
+========================================= */
+
+.references-section {
+
+    border-top: 1px solid var(--champagne);
+
+    padding: 65px 10%;
+
+    text-align: center;
+
+}
+
+.references-section h2 {
+
+    font-size: 28px;
+    font-weight: normal;
+
+    margin-bottom: 22px;
+
+}
+
+.references-section p {
+
+    max-width: 750px;
+
+    margin: auto;
+
+    font-size: 15px;
+    line-height: 1.8;
+
+    color: var(--text);
+
+}
+
+.references-section a {
+
+    text-decoration: underline;
+    text-underline-offset: 4px;
+
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+
+    background: var(--black);
+    color: var(--cream);
+
+    text-align: center;
+
+    padding: 45px 25px;
+
+}
+
+.footer-title {
+
+    font-size: 14px;
+    letter-spacing: 3px;
+
+    margin-bottom: 15px;
+
+}
+
+footer p {
+
+    font-size: 13px;
+    line-height: 1.8;
+
+}
+
+footer a {
+
+    display: inline-block;
+
+    margin-top: 20px;
+
+    font-size: 11px;
+    letter-spacing: 2px;
+
+    transition: color 0.3s;
+
+}
+
+footer a:hover {
+
+    color: var(--champagne);
+
+}
+
+.footer-links {
+
+    display: flex;
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 25px;
+
+    margin-top: 10px;
+
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+
+    outline: 3px solid var(--champagne);
+    outline-offset: 5px;
+
+}
+
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 1024px) {
+
+    .editorial-content {
+
+        padding: 45px 8%;
+
+    }
+
+    .editorial-section,
+    .editorial-image,
+    .hero-image {
+
+        min-height: 520px;
+
+    }
+
+    .description {
+
+        font-size: 15px;
+
+    }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 768px) {
+
+    html {
+
+        scroll-padding-top: 140px;
+
+    }
+
+    nav {
+
+        justify-content: center;
+
+        padding: 18px 15px;
+
+        gap: 15px;
+
+    }
+
+    nav ul {
+
+        justify-content: center;
+
+        gap: 18px;
+
+    }
+
+    nav ul a,
+    .logo {
+
+        font-size: 12px;
+
+    }
+
+    .hero {
+
+        grid-template-columns: 1fr;
+
+        min-height: auto;
+
+    }
+
+    .hero-content {
+
+        padding: 75px 25px;
+
+    }
+
+    .hero h1 {
+
+        font-size: clamp(40px, 10vw, 65px);
+
+    }
+
+    .hero-image {
+
+        height: 65vh;
+        min-height: 350px;
+
+    }
+
+    .editorial-section {
+
+        grid-template-columns: 1fr;
+
+        min-height: auto;
+
+    }
+
+    .editorial-image {
+
+        height: 60vh;
+        min-height: 320px;
+
+    }
+
+    .editorial-content {
+
+        padding: 50px 30px;
+
+    }
+
+    .reverse .editorial-image {
+
+        order: 0;
+
+    }
+
+    .reverse .editorial-content {
+
+        order: 1;
+
+    }
+
+    .editorial-content h2 {
+
+        font-size: 42px;
+
+    }
+
+    .section-quote {
+
+        font-size: 21px;
+
+    }
+
+    .description {
+
+        font-size: 16px;
+
+    }
+
+    .intro-statement,
+    .interactive-section,
+    .final-statement {
+
+        padding: 65px 25px;
+
+    }
+
+    .choice-buttons {
+
+        gap: 10px;
+
+    }
+
+    .choice {
+
+        min-width: 85px;
+
+        padding: 13px 20px;
+
+    }
+
+    .about-section {
+
+        padding: 65px 25px;
+
+    }
+
+    .references-section {
+
+        padding: 50px 25px;
+
+    }
+
+    .footer-links {
+
+        gap: 15px;
+
+    }
+
+    .footer-links a {
+
+        letter-spacing: 1px;
+
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+
+        scroll-behavior: auto;
+
+    }
+
+    *,
+    *::before,
+    *::after {
+
+        transition: none !important;
+        animation: none !important;
+
+    }
+
+}
+
+
+

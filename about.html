@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About | The Illusion of Luxury</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .about-hero {
+            background: #171717;
+            color: #F4F0E7;
+            text-align: center;
+            padding: 130px 30px;
+        }
+
+        .about-hero h1 {
+            font-size: clamp(45px, 7vw, 95px);
+            font-weight: normal;
+            line-height: 1.15;
+            margin-bottom: 30px;
+        }
+
+        .about-hero .subtitle {
+            color: #B4A48B;
+        }
+
+        .about-hero-description {
+            max-width: 700px;
+            margin: auto;
+            font-size: 20px;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        .decorative-line {
+            width: 80px;
+            height: 1px;
+            background: #B4A48B;
+            margin: 35px auto;
+        }
+
+        .about-navigation {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding: 30px 5%;
+            border-bottom: 1px solid #B4A48B;
+        }
+
+        .about-navigation a {
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: #651F30;
+        }
+
+        .about-navigation a:hover {
+            text-decoration: underline;
+        }
+
+        section[id] {
+            scroll-margin-top: 100px;
+        }
+
+        .content-section {
+            max-width: 1100px;
+            margin: auto;
+            padding: 80px 6%;
+            border-bottom: 1px solid #B4A48B;
+        }
+
+        .content-section h2 {
+            font-size: clamp(32px, 4vw, 50px);
+            font-weight: normal;
+            line-height: 1.2;
+            margin-bottom: 30px;
+        }
+
+        .content-section p:not(.chapter) {
+            font-size: 18px;
+            line-height: 1.9;
+            color: #514B45;
+            margin-bottom: 22px;
+        }
+
+        .artist-signature {
+            font-style: italic;
+            color: #651F30 !important;
+            margin-top: 30px;
+        }
+
+        .research-question {
+            background: #651F30;
+            color: #F4F0E7;
+            text-align: center;
+            padding: 100px 30px;
+        }
+
+        .research-question h2 {
+            font-size: clamp(30px, 4.5vw, 58px);
+            font-weight: normal;
+            line-height: 1.4;
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        .question-description {
+            max-width: 750px;
+            margin: 30px auto 0;
+            font-size: 17px;
+            line-height: 1.8;
+            color: #E5D8CC;
+        }
+
+        .theory-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .theory-card {
+            border: 1px solid #B4A48B;
+            padding: 35px;
+            background: #EAE4D9;
+        }
+
+        .theory-card h3 {
+            font-size: 28px;
+            font-weight: normal;
+            margin-bottom: 20px;
+        }
+
+        .theory-card p:not(.chapter) {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .theory-card a,
+        .citation,
+        .credit-row a {
+            color: #651F30;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .method-step {
+            display: grid;
+            grid-template-columns: 80px minmax(0, 1fr);
+            gap: 25px;
+            padding: 35px 0;
+            border-bottom: 1px solid #B4A48B;
+        }
+
+        .method-step:last-child {
+            border-bottom: none;
+        }
+
+        .method-number {
+            font-size: 45px;
+            color: #651F30;
+            font-weight: normal;
+        }
+
+        .method-step h3 {
+            font-size: 27px;
+            font-weight: normal;
+            margin-bottom: 15px;
+        }
+
+        .method-step p {
+            margin-bottom: 0 !important;
+        }
+
+        .exhibition-structure {
+            background: #EAE4D9;
+            padding: 90px 6%;
+        }
+
+        .exhibition-structure h2 {
+            text-align: center;
+            font-size: clamp(35px, 4vw, 55px);
+            font-weight: normal;
+            margin-bottom: 45px;
+        }
+
+        .structure-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+            max-width: 1300px;
+            margin: auto;
+        }
+
+        .structure-card {
+            border: 1px solid #B4A48B;
+            background: #F4F0E7;
+            padding: 30px 25px;
+            transition: background 0.3s;
+        }
+
+        .structure-card:hover {
+            background: #FFFFFF;
+        }
+
+        .structure-card h3 {
+            font-size: 27px;
+            font-weight: normal;
+            margin-bottom: 20px;
+        }
+
+        .structure-card p:not(.chapter) {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #514B45;
+            margin-bottom: 20px;
+        }
+
+        .structure-card a {
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: #651F30;
+            text-transform: uppercase;
+        }
+
+        .structure-card a:hover {
+            text-decoration: underline;
+        }
+
+        .distribution-section {
+            background: #171717;
+            color: #F4F0E7;
+            padding: 90px 6%;
+        }
+
+        .distribution-content {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .distribution-content .chapter {
+            color: #B4A48B;
+        }
+
+        .distribution-content h2 {
+            font-size: clamp(35px, 4vw, 55px);
+            font-weight: normal;
+            margin-bottom: 30px;
+        }
+
+        .distribution-content p:not(.chapter) {
+            font-size: 18px;
+            line-height: 1.9;
+            color: #E5D8CC;
+            margin-bottom: 25px;
+        }
+
+        .distribution-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .distribution-card {
+            border: 1px solid #B4A48B;
+            padding: 30px;
+        }
+
+        .distribution-card h3 {
+            font-size: 26px;
+            font-weight: normal;
+            margin-bottom: 20px;
+        }
+
+        .distribution-card p {
+            font-size: 16px !important;
+            margin-bottom: 0 !important;
+        }
+
+        .academic-references {
+            max-width: 1100px;
+            margin: auto;
+            padding: 90px 6%;
+        }
+
+        .academic-references h2,
+        .credits-content h2 {
+            font-size: clamp(35px, 4vw, 55px);
+            font-weight: normal;
+            margin-bottom: 25px;
+        }
+
+        .reference-intro {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #514B45;
+            margin-bottom: 40px;
+        }
+
+        .reference-entry {
+            padding: 25px 20px;
+            border-bottom: 1px solid #B4A48B;
+            scroll-margin-top: 120px;
+        }
+
+        .reference-entry:target {
+            background: #EAE4D9;
+            border-left: 3px solid #651F30;
+        }
+
+        .reference-entry p {
+            font-size: 16px;
+            line-height: 1.9;
+            overflow-wrap: anywhere;
+            padding-left: 25px;
+            text-indent: -25px;
+        }
+
+        .reference-entry .source-note {
+            font-size: 14px;
+            font-style: italic;
+            color: #514B45;
+            text-indent: 0;
+            padding: 0;
+            margin-top: 8px;
+        }
+
+        .reference-entry a {
+            color: #651F30;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .reference-chapters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .reference-chapters a {
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .visual-credits {
+            background: #EAE4D9;
+            padding: 80px 6%;
+        }
+
+        .credits-content {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .credits-content > p {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #514B45;
+            margin-bottom: 35px;
+        }
+
+        .credit-row {
+            display: grid;
+            grid-template-columns: 120px minmax(0, 1fr);
+            gap: 30px;
+            align-items: center;
+            padding: 25px 0;
+            border-bottom: 1px solid #B4A48B;
+        }
+
+        .credit-row img {
+            width: 120px;
+            height: 140px;
+            object-fit: cover;
+        }
+
+        .credit-row h3 {
+            font-size: 23px;
+            font-weight: normal;
+            margin-bottom: 12px;
+        }
+
+        .credit-row p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #514B45;
+            overflow-wrap: anywhere;
+            margin-bottom: 8px;
+        }
+
+        .credit-row .credit-context {
+            font-size: 14px;
+        }
+
+        .production-note {
+            max-width: 1100px;
+            margin: auto;
+            padding: 70px 6%;
+        }
+
+        .production-note h2 {
+            font-size: 32px;
+            font-weight: normal;
+            margin-bottom: 25px;
+        }
+
+        .production-note p:not(.chapter) {
+            font-size: 16px;
+            line-height: 1.9;
+            color: #514B45;
+            margin-bottom: 20px;
+        }
+
+        .about-closing {
+            background: #651F30;
+            color: #F4F0E7;
+            padding: 100px 30px;
+            text-align: center;
+        }
+
+        .about-closing h2 {
+            font-size: clamp(35px, 5vw, 70px);
+            font-weight: normal;
+            line-height: 1.2;
+        }
+
+        .about-closing .subtitle {
+            color: #E5D8CC;
+        }
+
+        .return-button {
+            display: inline-block;
+            border: 1px solid #F4F0E7;
+            padding: 15px 25px;
+            color: #F4F0E7;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-decoration: none;
+        }
+
+        .return-button:hover {
+            background: #F4F0E7;
+            color: #651F30;
+        }
+
+        a:focus-visible {
+            outline: 2px solid #B4A48B;
+            outline-offset: 4px;
+        }
+
+        @media (max-width: 900px) {
+            .structure-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 650px) {
+            .about-hero {
+                padding: 75px 24px;
+            }
+
+            .content-section,
+            .academic-references,
+            .visual-credits,
+            .production-note {
+                padding: 55px 6%;
+            }
+
+            .theory-grid,
+            .distribution-grid,
+            .structure-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .theory-card,
+            .distribution-card {
+                padding: 24px;
+            }
+
+            .method-step {
+                grid-template-columns: 45px minmax(0, 1fr);
+                gap: 15px;
+            }
+
+            .method-number {
+                font-size: 34px;
+            }
+
+            .credit-row {
+                grid-template-columns: 80px minmax(0, 1fr);
+                gap: 16px;
+            }
+
+            .credit-row img {
+                width: 80px;
+                height: 105px;
+            }
+
+            .reference-entry {
+                padding: 20px 0;
+            }
+
+            .about-navigation {
+                gap: 14px;
+            }
+
+            .research-question,
+            .about-closing {
+                padding: 70px 24px;
+            }
+        }
+
+    </style>
+</head>
+
+<body id="top">
+
+    <header>
+        <nav aria-label="Main navigation">
+
+            <a class="logo" href="index.html">
+                THE ILLUSION OF LUXURY
+            </a>
+
+            <ul>
+                <li><a href="desire.html">Desire</a></li>
+                <li><a href="status.html">Status</a></li>
+                <li><a href="exclusion.html">Exclusion</a></li>
+                <li><a href="reality.html">Reality</a></li>
+                <li>
+                    <a aria-current="page" class="current" href="about.html">
+                        About
+                    </a>
+                </li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- ABOUT HERO -->
+
+        <section class="about-hero">
+
+            <p class="subtitle">
+                THE RESEARCH BEHIND THE EXHIBITION
+            </p>
+
+            <h1>Beyond<br>the Aesthetic</h1>
+
+            <div class="decorative-line"></div>
+
+            <p class="about-hero-description">
+                An exploration of luxury fashion, consumer identity
+                and social inequality through research-informed
+                digital art.
+            </p>
+
+        </section>
+
+
+        <!-- INTERNAL NAVIGATION -->
+
+        <div class="about-navigation">
+
+            <a href="#artist-statement">Artist Statement</a>
+            <a href="#research-question">Research Question</a>
+            <a href="#theory">Theory</a>
+            <a href="#methodology">Methodology</a>
+            <a href="#social-relevance">Social Relevance</a>
+            <a href="#distribution">Distribution</a>
+            <a href="#limitations">Limitations</a>
+            <a href="#references">References</a>
+            <a href="#visual-credits">Visual Credits</a>
+
+        </div>
+
+
+        <!-- ARTIST STATEMENT -->
+
+        <section class="content-section" id="artist-statement">
+
+            <p class="chapter">
+                01 — ARTIST STATEMENT
+            </p>
+
+            <h2>Questioning the World of Luxury</h2>
+
+            <p>
+                <em>The Illusion of Luxury</em> is an interactive
+                digital exhibition examining how luxury fashion imagery
+                connects material consumption with desire, identity,
+                social status and belonging. The project treats luxury
+                not simply as expensive goods, but as a cultural system
+                in which objects and experiences acquire social meanings.
+            </p>
+
+
+            <p>
+                The aim is not to reject luxury, creativity or
+                craftsmanship. Instead, the exhibition questions the
+                association between purchasing power and personal worth.
+                It asks visitors to consider how an appreciation of
+                fashion can coexist with a critical awareness of unequal
+                access and social distinction.
+            </p>
+
+            <p class="artist-signature">
+                Ipek Baloglu — The Illusion of Luxury
+            </p>
+
+        </section>
+
+
+        <!-- RESEARCH QUESTION -->
+
+        <section class="research-question" id="research-question">
+
+            <p class="subtitle">
+                02 — THE CENTRAL RESEARCH QUESTION
+            </p>
+
+            <h2>
+                How does luxury fashion imagery construct consumer
+                desire and imagined identities while reinforcing
+                social hierarchies, and how can digital art critically
+                challenge these representations?
+            </h2>
+
+            <div class="decorative-line"></div>
+
+           
+
+        </section>
+
+
+        <!-- THEORETICAL FRAMEWORK -->
+
+        <section class="content-section" id="theory">
+
+            <p class="chapter">
+                02 — THEORETICAL FRAMEWORK
+            </p>
+
+            <h2>Understanding the Illusion</h2>
+
+            <p>
+                Research in consumer psychology, sociology and marketing
+                provides complementary perspectives on the meanings
+                attached to luxury objects. These concepts inform the
+                exhibition's progression from desire and identity
+                to status, exclusion and critical reflection.
+            </p>
+
+            <div class="theory-grid">
+
+                <div class="theory-card">
+
+                    <p class="chapter">DESIRE AND IDENTITY</p>
+
+                    <h3>The Extended Self</h3>
+
+                    <p>
+                        Belk argues that possessions can contribute 
+                        and express identity. His framework extends
+                        beyond branded objects to include attachments
+                        to people, places and experiences. This informs
+                        both the imagined self in Desire and the
+                        reconsideration of identity in Reality.
+                    </p>
+
+                    <a href="#ref-belk">
+                        Belk (1988, pp. 139–141)
+                    </a>
+
+                </div>
+
+
+                <div class="theory-card">
+
+                    <p class="chapter">CONSUMER PSYCHOLOGY</p>
+
+                    <h3>The Psychology of Luxury</h3>
+
+                    <p>
+                        Dubois examine tensions between
+                        personal motivations and social forces
+                        in luxury. Their review recognizes
+                        varied motivations, forms of consumption and
+                        outcomes, rather than treating luxury desire
+                        as purely status-driven.
+                    </p>
+
+                    <a href="#ref-dubois">
+                        Dubois et al. (2021, pp. 82–85)
+                    </a>
+
+                </div>
+
+
+                <div class="theory-card">
+
+                    <p class="chapter">STATUS AND RECOGNITION</p>
+
+                    <h3>Brand Prominence</h3>
+
+                    <p>
+                        Han explains how preferences for
+                        noticable branding may differ with
+                        wealth, status motivations and desired group
+                        associations. This guides the comparison between
+                        loud and quiet luxury in Status.
+                    </p>
+
+                    <a href="#ref-han">
+                        Han et al. (2010, pp. 15–16)
+                    </a>
+
+                </div>
+
+
+                <div class="theory-card">
+
+                    <p class="chapter">SYMBOLIC COMMUNICATION</p>
+
+                    <h3>Subtle Signals</h3>
+
+                    <p>
+                        Berger and Ward show how people with
+                        domain-specific cultural knowledge can prefer
+                        subtle signals that knowledgeable insiders
+                        recognize. The exhibition uses this finding
+                        to question whether understated luxury can
+                        still be a signal of social distinction.
+                    </p>
+
+                    <a href="#ref-berger">
+                        Berger and Ward (2010, pp. 555–556)
+                    </a>
+
+                </div>
+
+
+                <div class="theory-card">
+
+                    <p class="chapter">CLASS AND ACCESS</p>
+
+                    <h3>Social Distinction</h3>
+
+                    <p>
+                        Bourdieu connects aesthetic preferences to
+                         education and social position.
+                        His introduction to <em>Distinction</em>
+                        explains how taste can mark class differences
+                        and help validate social hierarchies.
+        
+                    </p>
+
+                    <a href="#ref-bourdieu">
+                        Bourdieu (1979/1984, pp. 1–7)
+                    </a>
+
+                </div>
+
+
+                <div class="theory-card">
+
+                    <p class="chapter">EXCLUSION AND PRIVILEGE</p>
+
+                    <h3>Managing Status</h3>
+
+                    <p>
+                        Dion and Borraz's ethnographic study of luxury
+                        retail shows how material and social features
+                        of service encounters can shape consumers'
+                        understanding of class positions.
+                        
+                    </p>
+
+                    <a href="#ref-dion">
+                        Dion and Borraz (2017, pp. 67–69)
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+       
+
+
+        <!-- EXHIBITION STRUCTURE -->
+
+        <section class="exhibition-structure">
+
+            <h2>Four Chapters. One Illusion.</h2>
+
+            <div class="structure-grid">
+
+                <div class="structure-card">
+
+                    <p class="chapter">CHAPTER 01</p>
+
+                    <h3>The Desire</h3>
+
+                    <p>
+                        Explores aspiration and the imagined identities
+                        associated with luxury consumption.
+                    </p>
+
+                    <a href="desire.html">
+                        Explore Chapter →
+                    </a>
+
+                </div>
+
+
+                <div class="structure-card">
+
+                    <p class="chapter">CHAPTER 02</p>
+
+                    <h3>The Status</h3>
+
+                    <p>
+                        Examines the role of visible and subtle luxury
+                        signals in social recognition.
+                    </p>
+
+                    <a href="status.html">
+                        Explore Chapter →
+                    </a>
+
+                </div>
+
+
+                <div class="structure-card">
+
+                    <p class="chapter">CHAPTER 03</p>
+
+                    <h3>The Exclusion</h3>
+
+                    <p>
+                        Questions exclusivity, cultural knowledge
+                        and unequal access to luxury spaces.
+                    </p>
+
+                    <a href="exclusion.html">
+                        Explore Chapter →
+                    </a>
+
+                </div>
+
+
+                <div class="structure-card">
+
+                    <p class="chapter">CHAPTER 04</p>
+
+                    <h3>The Reality</h3>
+
+                    <p>
+                        Reimagines personal value beyond commercial
+                        markers of identity.
+                    </p>
+
+                    <a href="reality.html">
+                        Explore Chapter →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+       
+
+        <!-- ACADEMIC REFERENCES -->
+
+        <section class="academic-references" id="references">
+
+            <p class="chapter">
+                03 — RESEARCH SOURCES
+            </p>
+
+            <h2>Academic References</h2>
+
+            <p class="reference-intro">
+                The following academic works provide the theoretical
+                foundation of the exhibition. References follow APA
+                7th edition conventions. The notes identify the
+                specific pages used for the concepts discussed above.
+            </p>
+
+
+            <!-- BELK -->
+
+            <div class="reference-entry" id="ref-belk">
+
+                <p>
+                    Belk, R. W. (1988). Possessions and the extended
+                    self. <em>Journal of Consumer Research, 15</em>(2),
+                    139–168.
+
+                    <a href="https://doi.org/10.1086/209154"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        https://doi.org/10.1086/209154
+                    </a>
+                </p>
+
+                <p class="source-note">
+                    Key discussion: pp. 139–141.
+                </p>
+
+                <div class="reference-chapters">
+
+                    <a href="desire.html">Chapter 01 — Desire</a>
+
+                    <a href="reality.html">Chapter 04 — Reality</a>
+
+                </div>
+
+            </div>
+
+
+            <!-- BERGER AND WARD -->
+
+            <div class="reference-entry" id="ref-berger">
+
+                <p>
+                    Berger, J., &amp; Ward, M. (2010). Subtle signals
+                    of inconspicuous consumption.
+                    <em>Journal of Consumer Research, 37</em>(4),
+                    555–569.
+
+                    <a href="https://doi.org/10.1086/655445"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        https://doi.org/10.1086/655445
+                    </a>
+                </p>
+
+                <p class="source-note">
+                    Key discussion: pp. 555–556.
+                </p>
+
+                <div class="reference-chapters">
+
+                    <a href="status.html">Chapter 02 — Status</a>
+
+                </div>
+
+            </div>
+
+
+            <!-- BOURDIEU -->
+
+            <div class="reference-entry" id="ref-bourdieu">
+
+                <p>
+                    Bourdieu, P. (1984).
+                    <em>Distinction: A social critique of the
+                    judgement of taste</em>
+                    (R. Nice, Trans.). Harvard University Press.
+                    (Original work published 1979)
+                </p>
+
+                <p class="source-note">
+                    Section consulted: Introduction, pp. 1–7.
+                </p>
+
+                <div class="reference-chapters">
+
+                    <a href="exclusion.html">
+                        Chapter 03 — Exclusion
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- DION AND BORRAZ -->
+
+            <div class="reference-entry" id="ref-dion">
+
+                <p>
+                    Dion, D., &amp; Borraz, S. (2017). Managing
+                    status: How luxury brands shape class
+                    subjectivities in the service encounter.
+                    <em>Journal of Marketing, 81</em>(5), 67–85.
+
+                    <a href="https://doi.org/10.1509/jm.15.0291"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        https://doi.org/10.1509/jm.15.0291
+                    </a>
+                </p>
+
+                <p class="source-note">
+                    Key discussion: pp. 67–69.
+                </p>
+
+                <div class="reference-chapters">
+
+                    <a href="exclusion.html">
+                        Chapter 03 — Exclusion
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- DUBOIS ET AL. -->
+
+            <div class="reference-entry" id="ref-dubois">
+
+                <p>
+                    Dubois, D., Jung, S., &amp; Ordabayeva, N. (2021).
+                    The psychology of luxury consumption.
+                    <em>Current Opinion in Psychology, 39</em>,
+                    82–87.
+
+                    <a href="https://doi.org/10.1016/j.copsyc.2020.07.011"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        https://doi.org/10.1016/j.copsyc.2020.07.011
+                    </a>
+                </p>
+
+                <p class="source-note">
+                    Key discussion: pp. 82–85.
+                </p>
+
+                <div class="reference-chapters">
+
+                    <a href="desire.html">Chapter 01 — Desire</a>
+
+                    <a href="reality.html">Chapter 04 — Reality</a>
+
+                </div>
+
+            </div>
+
+
+            <!-- HAN ET AL. -->
+
+            <div class="reference-entry" id="ref-han">
+
+                <p>
+                    Han, Y. J., Nunes, J. C., &amp; Drèze, X. (2010).
+                    Signaling status with luxury goods: The role
+                    of brand prominence.
+                    <em>Journal of Marketing, 74</em>(4), 15–30.
+
+                    <a href="https://doi.org/10.1509/jmkg.74.4.015"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        https://doi.org/10.1509/jmkg.74.4.015
+                    </a>
+                </p>
+
+                <p class="source-note">
+                    Key discussion: pp. 15–16.
+                </p>
+
+                <div class="reference-chapters">
+
+                    <a href="status.html">Chapter 02 — Status</a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- VISUAL CREDITS -->
+
+        <section class="visual-credits" id="visual-credits">
+
+            <div class="credits-content">
+
+                <p class="chapter">
+                    04 — VISUAL MATERIAL
+                </p>
+
+                <h2>Visual Credits</h2>
+
+             
+
+
+                <!-- HERO IMAGE -->
+
+                <div class="credit-row" id="credit-hero">
+
+                    <img src="images/hero.jpeg"
+                         alt="Schiaparelli fashion runway imagery"
+                         loading="lazy">
+
+                    <div>
+
+                        <h3>Exhibition Cover</h3>
+
+                        <p>
+                            WWD. (n.d.). [Photograph from the
+                            Schiaparelli Spring 2026 runway coverage].
+                        </p>
+
+                        <p>
+                            <a href="https://wwd.com/runway/spring-2026/paris/schiaparelli/review/"
+                               target="_blank"
+                               rel="noopener noreferrer">
+
+                                Original Source — WWD
+
+                            </a>
+                        </p>
+
+                        <p class="credit-context">
+                            Used to introduce luxury fashion's
+                            aspirational visual language.
+                            Individual photographer and publication
+                            date not independently confirmed.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DESIRE IMAGE -->
+
+                <div class="credit-row" id="credit-desire">
+
+                    <img src="images/desire.jpeg"
+                         alt="Adriana Lima in a champagne-colored gown"
+                         loading="lazy">
+
+                    <div>
+
+                        <h3>Chapter 01 — The Desire</h3>
+
+                        <p>
+                            Lima, A. (n.d.). [Fashion photograph
+                            shared on Facebook]. Facebook.
+                        </p>
+
+                        <p>
+
+                            <a href="https://www.facebook.com/story.php?story_fbid=914308276721548&amp;id=AdrianaLima"
+                               target="_blank"
+                               rel="noopener noreferrer">
+
+                                Original Source — Adriana Lima's
+                                Facebook Post
+
+                            </a>
+
+                        </p>
+
+                        <p class="credit-context">
+                            Used to examine aspiration and imagined
+                            identity. The posting account is credited;
+                            the photographer and publication date
+                            could not be independently confirmed.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- STATUS IMAGE -->
+
+                <div class="credit-row" id="credit-status">
+
+                    <img src="images/status.jpeg"
+                         alt="Hermès Birkin handbag"
+                         style="object-fit: contain;"
+                         loading="lazy">
+
+                    <div>
+
+                        <h3>Chapter 02 — The Status</h3>
+
+                        <p>
+                            Christie's. (2025, April 20).
+                            <em>Hermès Birkins: A guide to the most
+                            coveted limited editions.</em>
+                            [Source webpage containing handbag
+                            photographs].
+                        </p>
+
+                        <p>
+
+                            <a href="https://www.christies.com/en/stories/hermes-birkin-bags-a-guide-to-the-most-covetable-limited-edition-styles-4f57cf934a054a49a40e670304e2af46"
+                               target="_blank"
+                               rel="noopener noreferrer">
+
+                                Original Source — Christie's
+
+                            </a>
+
+                        </p>
+
+                        <p class="credit-context">
+                            Used to examine brand recognition
+                            and the symbolic value of luxury
+                            possessions. Individual photographer
+                            not confirmed.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- EXCLUSION IMAGE -->
+
+                <div class="credit-row" id="credit-exclusion">
+
+                    <img src="images/exclusion.jpeg"
+                         alt="Schiaparelli boutique at Harrods"
+                         loading="lazy">
+
+                    <div>
+
+                        <h3>Chapter 03 — The Exclusion</h3>
+
+                        <p>
+                            Luxferity. (2023, March 22).
+                            <em>Schiaparelli celebrated exclusive
+                            boutique opening at Harrods.</em>
+                            [Source webpage containing boutique
+                            photographs].
+                        </p>
+
+                        <p>
+
+                            <a href="https://luxferity.com/brand/schiaparelli/news/schiaparelli-celebrated-exclusive-boutique-opening-harrods"
+                               target="_blank"
+                               rel="noopener noreferrer">
+
+                                Original Source — Luxferity
+
+                            </a>
+
+                        </p>
+
+                        <p class="credit-context">
+                            Used to interpret luxury retail
+                            environments and symbolic boundaries
+                            of belonging. Individual photographer
+                            not confirmed.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- REALITY IMAGE -->
+
+                <div class="credit-row" id="credit-reality">
+
+                    <img src="images/reality.jpeg"
+                         alt="Mirror in a fashion editorial featuring Marjan Jonkman"
+                         loading="lazy">
+
+                    <div>
+
+                        <h3>Chapter 04 — The Reality</h3>
+
+                        <p>
+                            Blonde, A. (2020). [Fashion editorial
+                            photograph featuring Marjan Jonkman].
+                            <em>Vogue Portugal.</em>
+                        </p>
+
+                        <p>
+
+                            <a href="https://www.selectmodel.com/milano/article/vogue-portugal-july-2020-marjan-jonkman"
+                               target="_blank"
+                               rel="noopener noreferrer">
+
+                                Original Source — Select Model
+                                Management, July 9, 2020
+
+                            </a>
+
+                        </p>
+
+                        <p class="credit-context">
+                            Photographer: Alex Blonde.<br>
+
+                            Model: Marjan Jonkman.<br>
+
+                            Stylist: Joana Dacheville.<br>
+
+                            Used to explore self-perception and
+                            identity through the mirror.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <p style="margin-top: 30px;">
+
+                  
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        
+
+
+        <!-- CLOSING SECTION -->
+
+        <section class="about-closing">
+
+            <p class="subtitle">
+                LOOK BEYOND THE ILLUSION
+            </p>
+
+            <h2>
+                Fashion can express identity.<br>
+                It does not have to define it.
+            </h2>
+
+            <div class="decorative-line"></div>
+
+            <a class="return-button" href="index.html">
+                RETURN TO THE EXHIBITION
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p class="footer-title">
+            THE ILLUSION OF LUXURY
+        </p>
+
+        <p>
+            An independent digital art exhibition by Ipek Baloglu.
+        </p>
+
+        <a href="#top">Back to Top ↑</a>
+
+    </footer>
+
+</body>
+</html>

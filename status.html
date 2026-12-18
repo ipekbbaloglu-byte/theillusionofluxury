@@ -1,0 +1,861 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Status | The Illusion of Luxury</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .chapter-hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 85vh;
+            background: #F4F0E7;
+        }
+
+        .chapter-hero-image {
+            position: relative;
+            min-height: 650px;
+            overflow: hidden;
+            background: #80A9A7;
+        }
+
+        .chapter-hero-image img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            padding: 25px;
+        }
+
+        .chapter-hero-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px 12%;
+        }
+
+        .chapter-hero-content h1 {
+            font-size: clamp(55px, 6vw, 100px);
+            font-weight: normal;
+            line-height: 1.1;
+            margin-bottom: 30px;
+        }
+
+        .chapter-hero-content .section-quote {
+            font-size: 26px;
+            line-height: 1.5;
+        }
+
+        .chapter-introduction {
+            max-width: 1000px;
+            margin: auto;
+            padding: 100px 40px;
+            text-align: center;
+        }
+
+        .chapter-introduction h2 {
+            font-size: clamp(35px, 4vw, 60px);
+            font-weight: normal;
+            margin-bottom: 30px;
+        }
+
+        .chapter-introduction p {
+            font-size: 19px;
+            line-height: 1.9;
+        }
+
+        .research-section {
+            max-width: 1250px;
+            margin: auto;
+            padding: 80px 6%;
+            border-top: 1px solid #B4A48B;
+        }
+
+        .research-section h2 {
+            font-size: clamp(30px, 4vw, 50px);
+            font-weight: normal;
+            margin-bottom: 25px;
+        }
+
+        .research-section p {
+            font-size: 18px;
+            line-height: 1.9;
+            margin-bottom: 20px;
+            color: #514B45;
+        }
+
+        .research-section .chapter {
+            font-size: 11px;
+            color: #651F30;
+        }
+
+        .citation {
+            color: #651F30;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            transition: color 0.3s;
+        }
+
+        .citation:hover {
+            color: #B4A48B;
+        }
+
+        .visual-analysis {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #EAE4D9;
+        }
+
+        .analysis-image {
+            min-height: 650px;
+            position: relative;
+            overflow: hidden;
+            background: #80A9A7;
+        }
+
+        .analysis-image img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 25px;
+        }
+
+        .analysis-content {
+            padding: 70px 10%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .analysis-content h2 {
+            font-size: 45px;
+            font-weight: normal;
+            margin-bottom: 25px;
+        }
+
+        .analysis-item {
+            border-bottom: 1px solid #B4A48B;
+            padding: 20px 0;
+        }
+
+        .analysis-item summary {
+            cursor: pointer;
+            color: #651F30;
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .analysis-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .analysis-item summary::after {
+            content: "+";
+            font-size: 18px;
+        }
+
+        .analysis-item[open] summary::after {
+            content: "−";
+        }
+
+        .analysis-item p {
+            font-size: 17px;
+            line-height: 1.8;
+            margin-top: 20px;
+            color: #514B45;
+        }
+
+        .comparison-section {
+            padding: 85px 8%;
+            background: #F4F0E7;
+            text-align: center;
+        }
+
+        .comparison-section h2 {
+            font-size: clamp(35px, 4vw, 55px);
+            font-weight: normal;
+            margin-bottom: 25px;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            max-width: 1100px;
+            margin: 45px auto 0;
+        }
+
+        .comparison-card {
+            padding: 50px 35px;
+            border: 1px solid #B4A48B;
+        }
+
+        .comparison-card h3 {
+            font-size: 32px;
+            font-weight: normal;
+            margin-bottom: 20px;
+        }
+
+        .comparison-card p {
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .comparison-card.loud {
+            background: #171717;
+            color: #F4F0E7;
+        }
+
+        .comparison-card.quiet {
+            background: #EAE4D9;
+            color: #171717;
+        }
+
+        .comparison-label {
+            font-size: 10px !important;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+        }
+
+        .comparison-note {
+            max-width: 800px;
+            margin: 35px auto 0;
+            font-size: 17px;
+            font-style: italic;
+            line-height: 1.8;
+            color: #514B45;
+        }
+
+        .artistic-statement {
+            background: #651F30;
+            color: #F4F0E7;
+            text-align: center;
+            padding: 100px 30px;
+        }
+
+        .artistic-statement h2 {
+            font-size: clamp(35px, 5vw, 70px);
+            font-weight: normal;
+            line-height: 1.3;
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .reflection-section {
+            background: #171717;
+            color: #F4F0E7;
+            text-align: center;
+            padding: 100px 30px;
+        }
+
+        .reflection-section h2 {
+            font-size: clamp(35px, 5vw, 65px);
+            font-weight: normal;
+            line-height: 1.3;
+            margin-bottom: 25px;
+        }
+
+        .reflection-options {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .reflection-button {
+            background: transparent;
+            color: #F4F0E7;
+            border: 1px solid #B4A48B;
+            padding: 18px 30px;
+            font-family: Georgia, serif;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .reflection-button:hover,
+        .reflection-button.active {
+            background: #F4F0E7;
+            color: #171717;
+        }
+
+        #status-response {
+            max-width: 750px;
+            min-height: 90px;
+            margin: 35px auto 0;
+            font-size: 19px;
+            line-height: 1.8;
+            font-style: italic;
+            color: #D8CBB7;
+        }
+
+        .chapter-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding: 40px 8%;
+            border-top: 1px solid #B4A48B;
+            background: #F4F0E7;
+        }
+
+        .chapter-navigation a {
+            color: #651F30;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .chapter-navigation a:hover {
+            text-decoration: underline;
+        }
+
+        nav a.current {
+            color: #B4A48B;
+        }
+
+        @media (max-width: 768px) {
+            .chapter-hero,
+            .visual-analysis,
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chapter-hero-image,
+            .analysis-image {
+                min-height: 450px;
+            }
+
+            .chapter-hero-content,
+            .analysis-content {
+                padding: 60px 30px;
+            }
+
+            .chapter-introduction,
+            .research-section,
+            .comparison-section {
+                padding: 65px 25px;
+            }
+
+            .comparison-card {
+                padding: 35px 25px;
+            }
+
+            .artistic-statement,
+            .reflection-section {
+                padding: 70px 25px;
+            }
+
+            .chapter-navigation {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header>
+        <nav>
+
+            <a href="index.html" class="logo">
+                THE ILLUSION OF LUXURY
+            </a>
+
+            <ul>
+                <li><a href="desire.html">Desire</a></li>
+
+                <li>
+                    <a href="status.html"
+                       class="current"
+                       aria-current="page">Status</a>
+                </li>
+
+                <li><a href="exclusion.html">Exclusion</a></li>
+
+                <li><a href="reality.html">Reality</a></li>
+
+                <li><a href="about.html">About</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+
+    <main>
+
+        <!-- CHAPTER HERO -->
+
+        <section class="chapter-hero">
+
+            <div class="chapter-hero-image">
+
+                <img src="images/status.jpeg"
+                     alt="Luxury handbag displayed against
+                     a turquoise background">
+
+            </div>
+
+            <div class="chapter-hero-content">
+
+                <p class="chapter">
+                    CHAPTER 02 — THE STATUS
+                </p>
+
+                <h1>The Language<br>of Status</h1>
+
+                <p class="section-quote">
+                    When an object becomes
+                    a social statement.
+                </p>
+
+                <p class="description">
+                    An exploration of how luxury possessions
+                    communicate wealth, distinction and belonging
+                    without a single spoken word.
+                </p>
+
+                <a href="#behind-the-illusion" class="button">
+                    Discover the Meaning
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- INTRODUCTION -->
+
+        <section class="chapter-introduction"
+                 id="behind-the-illusion">
+
+            <p class="subtitle">
+                BEHIND THE ILLUSION
+            </p>
+
+            <h2>More Than an Object</h2>
+
+            <p>
+                A handbag can carry personal belongings.
+                But within luxury culture, it can also carry
+                meanings of wealth, taste and social position.
+                Its significance is not determined exclusively
+                by its function or craftsmanship, but also by
+                the cultural meanings attached to its ownership.
+                Luxury becomes a language through which people
+                may communicate who they are and where they
+                wish to belong.
+            </p>
+
+        </section>
+
+
+        <!-- ACADEMIC RESEARCH -->
+
+        <section class="research-section">
+
+            <p class="chapter">
+                01 — THE SOCIAL LANGUAGE OF LUXURY
+            </p>
+
+            <h2>Objects That Speak for Us</h2>
+
+            <p>
+                <a href="about.html#ref-han"
+                   class="citation">Han et al. (2010)</a>
+
+                introduce the concept of brand prominence
+                to examine how recognizable branding functions
+                as a means of communicating social status.
+                Their research demonstrates that preferences
+                for visible or discreet branding vary according
+                to consumers' financial resources, status
+                motivations and desired social associations.
+            </p>
+
+            <p>
+                A luxury object can thus be a form of social communication. Its meaning is not simply a function of the individual who owns it but of the audience who are able to recognize and interpret its symbolic value.
+            </p>
+
+        </section>
+
+
+        <!-- INTERACTIVE VISUAL ANALYSIS -->
+
+        <section class="visual-analysis">
+
+            <div class="analysis-image">
+
+                <img src="images/status.jpeg"
+                     alt="An isolated luxury handbag presented
+                     as the central object of attention">
+
+            </div>
+
+            <div class="analysis-content">
+
+                <p class="chapter">
+                    02 — READING THE IMAGE
+                </p>
+
+                <h2>The Object<br>as a Symbol.</h2>
+
+                <p class="description">
+                    Explore the visual elements that transform
+                    an everyday accessory into a representation
+                    of prestige and distinction.
+                </p>
+
+
+                <details class="analysis-item">
+
+                    <summary>Composition and Isolation</summary>
+
+                    <p>
+                        By presenting the handbag as the central
+                        subject, the composition separates it
+                        from its ordinary practical function.
+                        The object becomes something to observe,
+                        admire and interpret rather than simply use.
+                    </p>
+
+                </details>
+
+
+                <details class="analysis-item">
+
+                    <summary>Color and Presentation</summary>
+
+                    <p>
+                       The turquoise background draws the eye to the handbag. It's a very controlled environment which gives the object a gallery feel in a way, so you're encouraged to look at it as an object of value.
+                    </p>
+
+                </details>
+
+
+                <details class="analysis-item">
+
+                    <summary>Recognition and Branding</summary>
+
+                    <p>
+                        A distinctive silhouette, recognizable
+                        construction or familiar design can
+                        communicate brand identity even without
+                        a prominent logo. Recognition depends
+                        partly on the viewer's knowledge of
+                        luxury fashion and its cultural codes.
+                    </p>
+
+                </details>
+
+
+                <details class="analysis-item">
+
+                    <summary>The Symbolic Value</summary>
+
+                    <p>
+                        Within this exhibition, the handbag
+                        represents the transformation of material
+                        possessions into social symbols.
+                        Its placement invites viewers to question
+                        how much of an object's perceived value
+                        comes from its design and how much comes
+                        from the meanings associated with it.
+                    </p>
+
+                </details>
+
+            </div>
+
+        </section>
+
+
+        <!-- LOUD AND QUIET LUXURY -->
+
+        <section class="comparison-section">
+
+            <p class="chapter">
+                03 — TWO LANGUAGES OF DISTINCTION
+            </p>
+
+            <h2>Luxury Does Not Always Shout.</h2>
+
+            <p class="description"
+               style="margin: auto; max-width: 800px;">
+
+                Status can be communicated through both the more obvious brand and the more subtle design detail. They're aimed at different audiences and different forms of recognition.
+
+            </p>
+
+
+            <div class="comparison-grid">
+
+                <div class="comparison-card loud">
+
+                    <p class="comparison-label">
+                        VISIBLE RECOGNITION
+                    </p>
+
+                    <h3>Loud Luxury</h3>
+
+                    <p>
+                        Prominent logos and recognizable
+                        brand symbols can communicate prestige
+                        to a wider audience.
+                    </p>
+
+                </div>
+
+
+                <div class="comparison-card quiet">
+
+                    <p class="comparison-label">
+                        SELECTIVE RECOGNITION
+                    </p>
+
+                    <h3>Quiet Luxury</h3>
+
+                    <p>
+                        Discreet branding and distinctive design details can communicate a sense of prestige to those who are familiar with the cultural codes.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <p class="comparison-note">
+
+                Visibility is not the only language of status.
+                Sometimes, distinction depends on who is able
+                to recognize what others overlook.
+
+            </p>
+
+        </section>
+
+
+        <!-- CULTURAL CAPITAL -->
+
+        <section class="research-section">
+
+            <p class="chapter">
+                04 — THE PRIVILEGE OF RECOGNITION
+            </p>
+
+            <h2>Knowing What Others Do Not</h2>
+
+            <p>
+                <a href="about.html#ref-berger"
+                   class="citation">Berger and Ward (2010)</a>
+
+                show that consumers with greater cultural knowledge in a particular field will prefer more understated products as the design details 'speak' to the more knowledgeable audience.
+            </p>
+
+            <p>
+                This challenges the assumption that luxury
+                status always requires public visibility.
+                Even understated consumption can establish
+                symbolic boundaries between those who
+                recognize particular cultural codes and
+                those who do not.
+            </p>
+
+            <p>
+                The exhibition uses this tension to question
+                whether social recognition should depend
+                on ownership, purchasing power or familiarity
+                with exclusive cultural symbols.
+            </p>
+
+        </section>
+
+
+        <!-- ARTISTIC STATEMENT -->
+
+        <section class="artistic-statement">
+
+            <p class="subtitle">
+                THE INVISIBLE HIERARCHY
+            </p>
+
+            <h2>
+                The object may belong to you.<br>
+                But its status exists in the eyes of others.
+            </h2>
+
+        </section>
+
+
+        <!-- INTERACTIVE REFLECTION -->
+
+        <section class="reflection-section">
+
+            <p class="subtitle">
+                A MOMENT OF REFLECTION
+            </p>
+
+            <h2>
+                Who are you<br>
+                buying it for?
+            </h2>
+
+            <p>
+                Imagine owning a luxury object that
+                nobody else could recognize.
+                Would its value change for you?
+            </p>
+
+
+            <div class="reflection-options">
+
+                <button class="reflection-button"
+                        data-choice="same"
+                        aria-pressed="false">
+                    It Would Stay the Same
+                </button>
+
+                <button class="reflection-button"
+                        data-choice="less"
+                        aria-pressed="false">
+                    It Would Feel Less Valuable
+                </button>
+
+                <button class="reflection-button"
+                        data-choice="more"
+                        aria-pressed="false">
+                    It Would Feel More Personal
+                </button>
+
+                <button class="reflection-button"
+                        data-choice="unsure"
+                        aria-pressed="false">
+                    I'm Not Sure
+                </button>
+
+            </div>
+
+
+            <p id="status-response" aria-live="polite"></p>
+
+        </section>
+
+
+        <!-- CHAPTER NAVIGATION -->
+
+        <section class="chapter-navigation">
+
+            <a href="desire.html">
+                ← Previous Chapter: The Desire
+            </a>
+
+            <a href="index.html">
+                Return to Exhibition
+            </a>
+
+            <a href="exclusion.html">
+                Next Chapter: The Exclusion →
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p class="footer-title">
+            THE ILLUSION OF LUXURY
+        </p>
+
+        <p>
+            An independent digital art exhibition
+            by Ipek Baloglu.
+        </p>
+
+        <a href="about.html">
+            About the Exhibition
+        </a>
+
+    </footer>
+
+
+    <!-- INTERACTIVE JAVASCRIPT -->
+
+    <script>
+
+        const reflectionButtons =
+            document.querySelectorAll(".reflection-button");
+
+        const statusResponse =
+            document.getElementById("status-response");
+
+        const reflectionMessages = {
+
+            same:
+                "Perhaps the object's design, craftsmanship " +
+                "or personal meaning matters more to you than " +
+                "public recognition. Value can exist beyond " +
+                "social visibility.",
+
+            less:
+                "Recognition may contribute to the object's " +
+                "symbolic value. Consider how the perceptions " +
+                "of others influence the meaning you attach " +
+                "to your possessions.",
+
+            more:
+                "An object can become meaningful through " +
+                "personal experiences rather than public " +
+                "approval. Private appreciation offers another " +
+                "way of understanding luxury.",
+
+            unsure:
+                "Personal enjoyment and social recognition " +
+                "can coexist. The relationship between ownership, " +
+                "identity and status is rarely simple."
+
+        };
+
+        reflectionButtons.forEach(function(button) {
+
+            button.addEventListener("click", function() {
+
+                reflectionButtons.forEach(function(item) {
+
+                    item.classList.remove("active");
+
+                    item.setAttribute("aria-pressed", "false");
+
+                });
+
+                button.classList.add("active");
+
+                button.setAttribute("aria-pressed", "true");
+
+                statusResponse.textContent =
+                    reflectionMessages[button.dataset.choice];
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
